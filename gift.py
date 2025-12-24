@@ -3,9 +3,9 @@ import random
 import time
 
 # Set page config for a romantic feel
-st.set_page_config(page_title="For My Favorite Person ❤️", page_icon="🎄")
+st.set_page_config(page_title="A Christmas Wish for You ❤️", page_icon="✨")
 
-# Custom CSS to make it look beautiful
+# Custom CSS for a midnight-rose aesthetic
 st.markdown("""
     <style>
     .main {
@@ -16,63 +16,93 @@ st.markdown("""
     .stButton>button {
         background-color: #be123c;
         color: white;
-        border-radius: 20px;
-        border: 2px solid #fb7185;
-        padding: 10px 24px;
+        border-radius: 25px;
+        border: none;
+        padding: 12px 30px;
+        font-size: 18px;
+        font-weight: bold;
+        transition: 0.3s;
     }
     .stButton>button:hover {
         background-color: #fb7185;
-        color: white;
+        transform: scale(1.05);
+    }
+    h1 {
+        color: #fb7185 !important;
+        font-family: 'Garamond', serif;
+    }
+    .wish-text {
+        font-size: 20px;
+        font-style: italic;
+        color: #f1f5f9;
     }
     </style>
     """, unsafe_allow_html=True)
 
-st.title("Merry Christmas, My Love! ❤️")
-st.write("Even though we are miles apart, you are right here in my heart.")
+# Session state to track if the "Wish" has been opened
+if 'wish_opened' not in st.session_state:
+    st.session_state.wish_opened = False
 
-# 1. The Visual: A Twinkling Tree
-# We use emojis for a web-friendly version that works on mobile!
-tree_placeholder = st.empty()
-
-if 'opened' not in st.session_state:
-    st.session_state.opened = False
-
-# Animation Logic
-def draw_tree():
-    lights = ["🔴", "🟡", "🔵", "⚪", "🟢"]
+# Function to create the animated tree with twinkling stars
+def get_tree():
+    stars = ["✨", "⭐", "🌟", "🔸", "🔹"]
     tree = f"""
-        <div style="font-size: 40px; line-height: 1.2;">
-            &nbsp;&nbsp;&nbsp;&nbsp;⭐<br>
-            &nbsp;&nbsp;&nbsp;🎄<br>
-            &nbsp;&nbsp;{random.choice(lights)}🎄{random.choice(lights)}<br>
-            &nbsp;🎄{random.choice(lights)}🎄{random.choice(lights)}🎄<br>
-            {random.choice(lights)}🎄{random.choice(lights)}🎄{random.choice(lights)}🎄{random.choice(lights)}<br>
-            &nbsp;&nbsp;&nbsp;🎁
+        <div style="font-size: 45px; line-height: 1.3; text-align: center;">
+            &nbsp;&nbsp;{random.choice(stars)}<br>
+            &nbsp;🎄<br>
+            &nbsp;{random.choice(stars)}🎄{random.choice(stars)}<br>
+            🎄{random.choice(stars)}🎄{random.choice(stars)}🎄<br>
+            {random.choice(stars)}🎄{random.choice(stars)}🎄{random.choice(stars)}<br>
+            &nbsp;&nbsp;🎁
         </div>
     """
     return tree
 
-# 2. The Interaction
-if not st.session_state.opened:
-    tree_placeholder.markdown(draw_tree(), unsafe_allow_html=True)
-    if st.button("Click to open your gift 🎁"):
-        st.session_state.opened = True
-        st.balloons() # Festive animation!
+# --- MAIN PAGE LAYOUT ---
+
+st.title("Close your eyes and make a wish...")
+st.write("---")
+
+tree_placeholder = st.empty()
+
+if not st.session_state.wish_opened:
+    tree_placeholder.markdown(get_tree(), unsafe_allow_html=True)
+    st.write("")
+    if st.button("Unlock my Christmas Wish for us 💫"):
+        st.session_state.wish_opened = True
+        st.balloons()
+        st.snow() # Adds falling snow effect to the browser!
         st.rerun()
 else:
-    # Revealed State
-    st.markdown(draw_tree(), unsafe_allow_html=True)
-    st.header("Distance means so little when someone means so much.")
+    # REVEALED STATE
+    tree_placeholder.markdown(get_tree(), unsafe_allow_html=True)
     
-    st.info("""
-    ### 🎫 Your Christmas Vouchers:
-    * **The First Hug:** Valid for 100 seconds (or more) the moment I see you.
-    * **Midnight Date:** One all-night FaceTime movie marathon.
-    * **The Escape:** One round-trip ticket to come see me.
-    """)
+    st.markdown("""
+    <div style="background: rgba(190, 18, 60, 0.1); padding: 25px; border-radius: 15px; border: 1px solid #be123c;">
+        <h2 style="color: #fb7185;">My Christmas Wish for You ❤️</h2>
+        <p class="wish-text">
+            "My wish isn't for something under the tree, but for the person 
+            holding this phone. I wish for the miles between us to fade away, 
+            for the screen to turn into a window, and for our next 'hello' 
+            to be a hug that never ends."
+        </p>
+        <hr style="border-color: #be123c;">
+        <p style="color: #f1f5f9; font-size: 18px;">
+            ✨ <b>I wish for:</b><br>
+            • More laughter on our late-night calls.<br>
+            • The day we don't have to say 'goodbye' at the airport.<br>
+            • A lifetime of making memories by your side.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
     
-    st.success("I love you more than all the miles between us! ❤️")
+    st.write("")
+    st.success("You are my favorite wish come true. Merry Christmas!")
     
-    if st.button("Close Gift"):
-        st.session_state.opened = False
+    if st.button("Back to the Tree"):
+        st.session_state.wish_opened = False
         st.rerun()
+
+# --- FOOTER ---
+st.write("---")
+st.caption("Made with love, across the miles.")
